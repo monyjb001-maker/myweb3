@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#741b2a" />
+  <title>សិរីមង្គលអាពាហ៍ពិពាហ៍ | រិទ្ធ មុនីឧត្តម & ឈួន ស្រីនិច្ច</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Battambang & Moul -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Moul&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            wine: '#741b2a',
+            wineDark: '#52101c',
+            wineLight: '#962739',
+            gold: '#d8ad55',
+            goldLight: '#f3d794',
+            cream: '#fff8e9',
+            creamAlt: '#f4ead6',
+            ink: '#442b24',
+          },
+          fontFamily: {
+            body: ['Battambang', 'serif'],
+            moul: ['Moul', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Battambang', serif;
+      background-color: #fff8e9;
+      color: #442b24;
+      overflow-x: hidden;
+    }
+    .font-moul {
+      font-family: 'Moul', serif;
+    }
+    .hero-bg {
+      background:
+        radial-gradient(circle at 50% 25%, rgba(216, 173, 85, 0.22), transparent 60%),
+        linear-gradient(135deg, rgba(82, 16, 28, 0.94), rgba(116, 27, 42, 0.90));
+    }
+    .gold-gradient-text {
+      background: linear-gradient(180deg, #fff1c2 0%, #d8ad55 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .card-shadow {
+      box-shadow: 0 10px 30px rgba(116, 27, 42, 0.08);
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.16); }
+    }
+    .animate-heartbeat {
+      animation: heartbeat 2.2s ease-in-out infinite;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f4ead6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #741b2a;
+      border-radius: 99px;
+    }
+    .photo-overlay {
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .photo-frame:hover .photo-overlay {
+      opacity: 1;
+    }
+    /* Hide scrollbar for nav on small mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-cream text-ink antialiased">
+
+  <!-- ========================================================= -->
+  <!-- 1. STICKY NAVIGATION BAR                                  -->
+  <!-- ========================================================= -->
+  <nav class="sticky top-0 z-40 bg-wineDark/95 backdrop-blur-md border-b border-gold/30 shadow-md">
+    <div class="max-w-6xl mx-auto px-3 py-2.5 flex items-center justify-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar whitespace-nowrap">
+      <a href="#home" class="text-cream text-xs sm:text-sm px-3 py-1.5 rounded-full border border-transparent hover:border-gold hover:text-goldLight transition">ទំព័រដើម</a>
+      <a href="#couple" class="text-cream text-xs sm:text-sm px-3 py-1.5 rounded-full border border-transparent hover:border-gold hover:text-goldLight transition">គូស្វាមីភរិយា</a>
+      <a href="#gallery" class="text-cream text-xs sm:text-sm px-3 py-1.5 rounded-full border border-transparent hover:border-gold hover:text-goldLight transition">រូបភាពអនុស្សាវរីយ៍</a>
+      <a href="#invite" class="text-cream text-xs sm:text-sm px-3 py-1.5 rounded-full border border-transparent hover:border-gold hover:text-goldLight transition">សំបុត្រអញ្ជើញ</a>
+      <a href="#schedule" class="text-cream text-xs sm:text-sm px-3 py-1.5 rounded-full border border-transparent hover:border-gold hover:text-goldLight transition">កម្មវិធី</a>
+      <a href="#location" class="text-cream text-xs sm:text-sm px-3 py-1.5 rounded-full border border-transparent hover:border-gold hover:text-goldLight transition">ទីតាំង</a>
+      <a href="#rsvp" class="text-cream text-xs sm:text-sm px-3 py-1.5 rounded-full border border-transparent hover:border-gold hover:text-goldLight transition">បញ្ជាក់ការចូលរួម</a>
+    </div>
+  </nav>
+
+  <!-- ========================================================= -->
+  <!-- 2. HERO BANNER                                            -->
+  <!-- ========================================================= -->
+  <header id="home" class="hero-bg relative min-h-[90vh] flex items-center justify-center px-4 py-16 overflow-hidden text-center text-cream">
+    <!-- Subtle Khmer-inspired corner ornaments -->
+    <span class="hidden sm:block absolute top-10 left-8 text-gold/25 text-7xl select-none pointer-events-none">❖</span>
+    <span class="hidden sm:block absolute top-10 right-8 text-gold/25 text-7xl select-none pointer-events-none">❖</span>
+    <span class="hidden sm:block absolute bottom-10 left-12 text-gold/20 text-5xl select-none pointer-events-none">✦</span>
+    <span class="hidden sm:block absolute bottom-10 right-12 text-gold/20 text-5xl select-none pointer-events-none">✦</span>
+
+    <div class="relative z-10 w-full max-w-3xl bg-wineDark/75 backdrop-blur-sm border-2 border-gold rounded-t-[160px] rounded-b-3xl px-6 sm:px-12 py-12 shadow-2xl outline outline-1 outline-gold/40 outline-offset-8">
+      <!-- Circular Couple Photo Placeholder -->
+      <div class="photo-frame relative mx-auto mb-5 w-40 h-40 sm:w-44 sm:h-44 rounded-full p-1 bg-gradient-to-b from-goldLight to-gold shadow-xl cursor-pointer" onclick="triggerUpload('hero')" title="ចុចដើម្បីបញ្ចូល ឬប្តូររូបភាព">
+        <img
+          id="img-hero"
+          data-slot="DSC_6154.jpg"
+          src="DSC_6154.jpg"
+          alt="រិទ្ធ មុនីឧត្តម & ឈួន ស្រីនិច្ច"
+          class="w-full h-full object-cover rounded-full bg-wine/60"
+          onerror="this.src='https://placehold.co/400x400/741b2a/f3d794?text=DSC_6154.jpg'"
+        />
+        <div class="photo-overlay absolute inset-1 rounded-full bg-black/55 flex flex-col items-center justify-center text-white text-xs p-2">
+          <svg class="w-6 h-6 mb-1 text-goldLight" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+          <span>ប្តូររូបភាព</span>
+        </div>
+      </div>
+
+      <p class="text-goldLight tracking-widest text-sm sm:text-base font-bold mb-2">❖ សូមគោរពអញ្ជើញ ❖</p>
+      <h1 class="font-moul gold-gradient-text text-2xl sm:text-4xl md:text-5xl leading-relaxed sm:leading-loose mb-4">
+        សិរីមង្គលអាពាហ៍ពិពាហ៍
+      </h1>
+
+      <div class="text-xl sm:text-3xl font-bold text-cream mb-5 leading-relaxed">
+        <span>រិទ្ធ មុនីឧត្តម</span>
+        <span class="text-gold mx-2 inline-block animate-heartbeat">♥</span>
+        <span>ឈួន ស្រីនិច្ច</span>
+      </div>
+
+      <div class="text-sm sm:text-base text-goldLight/95 leading-loose mb-8 max-w-xl mx-auto border-t border-b border-gold/30 py-3">
+        <p>ថ្ងៃអាទិត្យ ៧កើត ខែផល្គុន ឆ្នាំមមី អដ្ឋស័ក ព.ស. ២៥៧០</p>
+        <p>ត្រូវនឹងថ្ងៃទី១៤ ខែមីនា ឆ្នាំ២០២៧</p>
+        <p class="text-gold font-bold tracking-wide mt-0.5">March 14, 2027</p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a href="#invite" class="inline-flex items-center gap-2 bg-gradient-to-r from-gold to-goldLight text-wineDark font-bold text-sm sm:text-base px-7 py-3 rounded-full shadow-lg hover:scale-105 transition">
+          <span>អានសំបុត្រអញ្ជើញ</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </a>
+        <a href="#gallery" class="inline-flex items-center gap-2 bg-wineDark/60 border border-gold/60 text-goldLight font-bold text-sm sm:text-base px-6 py-3 rounded-full hover:bg-wine transition">
+          <span>មើលរូបភាព</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- 3. LIVE COUNTDOWN TIMER                                   -->
+  <!-- ========================================================= -->
+  <section id="count" class="py-16 px-4 bg-cream scroll-mt-16">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="font-moul text-wine text-xl sm:text-3xl mb-3">រាប់ថយក្រោយដល់ថ្ងៃមង្គល</h2>
+      <div class="text-gold text-xl mb-8">✦ ❖ ✦</div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 max-w-2xl mx-auto mb-6">
+        <div class="bg-wine text-cream border border-gold rounded-2xl p-5 shadow-md">
+          <strong id="days" class="block text-3xl sm:text-4xl font-bold text-goldLight">--</strong>
+          <span class="text-xs sm:text-sm text-cream/90 mt-1 block">ថ្ងៃ</span>
+        </div>
+        <div class="bg-wine text-cream border border-gold rounded-2xl p-5 shadow-md">
+          <strong id="hours" class="block text-3xl sm:text-4xl font-bold text-goldLight">--</strong>
+          <span class="text-xs sm:text-sm text-cream/90 mt-1 block">ម៉ោង</span>
+        </div>
+        <div class="bg-wine text-cream border border-gold rounded-2xl p-5 shadow-md">
+          <strong id="minutes" class="block text-3xl sm:text-4xl font-bold text-goldLight">--</strong>
+          <span class="text-xs sm:text-sm text-cream/90 mt-1 block">នាទី</span>
+        </div>
+        <div class="bg-wine text-cream border border-gold rounded-2xl p-5 shadow-md">
+          <strong id="seconds" class="block text-3xl sm:text-4xl font-bold text-goldLight">--</strong>
+          <span class="text-xs sm:text-sm text-cream/90 mt-1 block">វិនាទី</span>
+        </div>
+      </div>
+
+      <p id="countMessage" class="text-ink/90 text-sm sm:text-base leading-relaxed">
+        យើងខ្ញុំរង់ចាំស្វាគមន៍លោកអ្នកដោយក្តីរីករាយ និងសោមនស្សក្រៃលែង។
+      </p>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 4. COUPLE SECTION                                         -->
+  <!-- ========================================================= -->
+  <section id="couple" class="py-16 px-4 bg-creamAlt scroll-mt-16">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="font-moul text-wine text-xl sm:text-3xl text-center mb-3">គូស្វាមីភរិយា</h2>
+      <div class="text-gold text-xl text-center mb-10">❖</div>
+
+      <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-6 items-center">
+        <!-- Groom Card -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-gold/40 card-shadow text-center hover:-translate-y-1 transition">
+          <div class="photo-frame relative rounded-2xl overflow-hidden border-2 border-creamAlt mb-4 aspect-[4/5] bg-wine/10 cursor-pointer" onclick="triggerUpload('groom')">
+            <img
+              id="img-groom"
+              data-slot="DSC_6154.jpg"
+              src="DSC_6154.jpg"
+              alt="រិទ្ធ មុនីឧត្តម"
+              class="w-full h-full object-cover"
+              onerror="this.src='https://placehold.co/500x625/741b2a/f3d794?text=DSC_6154.jpg'"
+            />
+            <div class="photo-overlay absolute inset-0 bg-black/50 flex flex-col items-center justify-center text-white text-sm p-3">
+              <svg class="w-7 h-7 mb-1 text-goldLight" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+              <span>បញ្ចូល / ប្តូររូបភាព</span>
+            </div>
+          </div>
+          <h3 class="font-moul text-wine text-xl sm:text-2xl mb-1">រិទ្ធ មុនីឧត្តម</h3>
+          <p class="text-gold font-bold text-sm">កូនប្រុស</p>
+        </div>
+
+        <!-- Center Heart -->
+        <div class="flex justify-center">
+          <div class="w-16 h-16 rounded-full bg-wine/10 border border-gold/50 flex items-center justify-center text-wineLight text-3xl animate-heartbeat shadow-inner">
+            ♥
+          </div>
+        </div>
+
+        <!-- Bride Card -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-gold/40 card-shadow text-center hover:-translate-y-1 transition">
+          <div class="photo-frame relative rounded-2xl overflow-hidden border-2 border-creamAlt mb-4 aspect-[4/5] bg-wine/10 cursor-pointer" onclick="triggerUpload('bride')">
+            <img
+              id="img-bride"
+              data-slot="DSC_6193.jpg"
+              src="DSC_6193.jpg"
+              alt="ឈួន ស្រីនិច្ច"
+              class="w-full h-full object-cover"
+              onerror="this.src='https://placehold.co/500x625/741b2a/f3d794?text=DSC_6193.jpg'"
+            />
+            <div class="photo-overlay absolute inset-0 bg-black/50 flex flex-col items-center justify-center text-white text-sm p-3">
+              <svg class="w-7 h-7 mb-1 text-goldLight" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+              <span>បញ្ចូល / ប្តូររូបភាព</span>
+            </div>
+          </div>
+          <h3 class="font-moul text-wine text-xl sm:text-2xl mb-1">ឈួន ស្រីនិច្ច</h3>
+          <p class="text-gold font-bold text-sm">កូនស្រី</p>
+        </div>
+      </div>
+
+      <!-- Cute Chibi Couple Illustration Highlight Box -->
+      <div class="mt-12 max-w-2xl mx-auto bg-white border-2 border-dashed border-gold rounded-3xl p-5 sm:p-7 text-center card-shadow">
+        <div class="photo-frame relative rounded-2xl overflow-hidden border-4 border-cream mb-4 shadow-md aspect-[16/10] bg-creamAlt cursor-pointer" onclick="triggerUpload('chibi')">
+          <img
+            id="img-chibi"
+            data-slot="IMG_2870.jpg"
+            src="IMG_2870.jpg"
+            alt="រូបគំនូរតុក្កតាគូស្នេហ៍"
+            class="w-full h-full object-cover"
+            onerror="this.src='https://placehold.co/800x500/f4ead6/741b2a?text=IMG_2870.jpg+(Chibi+Couple)'"
+          />
+          <div class="photo-overlay absolute inset-0 bg-black/50 flex flex-col items-center justify-center text-white text-sm p-3">
+            <svg class="w-7 h-7 mb-1 text-goldLight" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+            <span>បញ្ចូល / ប្តូររូបភាព (IMG_2870.jpg)</span>
+          </div>
+        </div>
+        <p class="font-moul text-wine text-sm sm:text-base mb-1">✦ ស្រលាញ់គ្នារហូតដល់ចាស់កោងខ្នង ✦</p>
+        <p class="text-xs sm:text-sm text-ink/70">រូបគំនូរតុក្កតាអនុស្សាវរីយ៍គូស្វាមីភរិយាថ្មី</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 5. PHOTO GALLERY SECTION (WITH INTERACTIVE UPLOADER)      -->
+  <!-- ========================================================= -->
+  <section id="gallery" class="py-16 px-4 bg-cream scroll-mt-16">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="font-moul text-wine text-xl sm:text-3xl text-center mb-3">រូបភាពអនុស្សាវរីយ៍</h2>
+      <div class="text-gold text-xl text-center mb-6">✦ ❖ ✦</div>
+
+      <!-- Global "Upload Your 4 Photos" Bar -->
+      <div class="max-w-3xl mx-auto mb-8 bg-white border border-gold/50 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 card-shadow">
+        <div class="text-center sm:text-left">
+          <p class="font-bold text-wine text-sm sm:text-base">បញ្ចូលរូបភាពពិតប្រាកដទាំង ៤ របស់អ្នក</p>
+          <p class="text-xs text-ink/70 mt-0.5">
+            ចុចប៊ូតុងនេះដើម្បីជ្រើសរើស <code class="bg-creamAlt px-1.5 py-0.5 rounded">DSC_6154.jpg</code>, <code class="bg-creamAlt px-1.5 py-0.5 rounded">DSC_6193.jpg</code>, <code class="bg-creamAlt px-1.5 py-0.5 rounded">IMG_2868.JPG</code>, <code class="bg-creamAlt px-1.5 py-0.5 rounded">IMG_2870.jpg</code> ពីឧបករណ៍របស់អ្នក
+          </p>
+        </div>
+        <label class="shrink-0 cursor-pointer inline-flex items-center gap-2 bg-wine text-cream hover:bg-wineLight text-sm font-bold px-5 py-2.5 rounded-full shadow transition">
+          <svg class="w-4 h-4 text-goldLight" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+          <span>បញ្ចូលរូបភាពទាំង ៤</span>
+          <input id="bulkUpload" type="file" accept="image/*" multiple class="hidden" />
+        </label>
+      </div>
+
+      <!-- Hidden Single-File Input -->
+      <input id="singleUpload" type="file" accept="image/*" class="hidden" />
+
+      <!-- 4-Photo Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Photo 1: DSC_6154.jpg -->
+        <div class="bg-white rounded-2xl overflow-hidden border border-gold/40 card-shadow flex flex-col">
+          <div class="photo-frame relative aspect-[4/5] bg-creamAlt cursor-pointer overflow-hidden" onclick="openLightbox(0)">
+            <img
+              id="gallery-0"
+              data-slot="DSC_6154.jpg"
+              src="DSC_6154.jpg"
+              alt="DSC_6154.jpg - សិរីសួស្តី ជ័យមង្គល វិបុលសុខ"
+              class="w-full h-full object-cover transition duration-500 hover:scale-105"
+              onerror="this.src='https://placehold.co/600x750/741b2a/f3d794?text=DSC_6154.jpg'"
+            />
+          </div>
+          <div class="p-3.5 text-center bg-[#fffbf2] border-t border-gold/20 flex-1 flex flex-col justify-between gap-2">
+            <div>
+              <p class="text-wine font-bold text-sm">សិរីសួស្តី ជ័យមង្គល</p>
+              <p class="text-xs text-ink/60">DSC_6154.jpg</p>
+            </div>
+            <button type="button" onclick="triggerUpload('gallery-0')" class="w-full text-xs font-bold text-wine border border-gold/60 bg-cream hover:bg-gold/20 py-1.5 px-3 rounded-full transition">
+              ប្តូររូបភាព
+            </button>
+          </div>
+        </div>
+
+        <!-- Photo 2: DSC_6193.jpg -->
+        <div class="bg-white rounded-2xl overflow-hidden border border-gold/40 card-shadow flex flex-col">
+          <div class="photo-frame relative aspect-[4/5] bg-creamAlt cursor-pointer overflow-hidden" onclick="openLightbox(1)">
+            <img
+              id="gallery-1"
+              data-slot="DSC_6193.jpg"
+              src="DSC_6193.jpg"
+              alt="DSC_6193.jpg - ថ្ងៃពិសេសនៃជីវិតគូ"
+              class="w-full h-full object-cover transition duration-500 hover:scale-105"
+              onerror="this.src='https://placehold.co/600x750/741b2a/f3d794?text=DSC_6193.jpg'"
+            />
+          </div>
+          <div class="p-3.5 text-center bg-[#fffbf2] border-t border-gold/20 flex-1 flex flex-col justify-between gap-2">
+            <div>
+              <p class="text-wine font-bold text-sm">ថ្ងៃពិសេសនៃជីវិតគូ</p>
+              <p class="text-xs text-ink/60">DSC_6193.jpg</p>
+            </div>
+            <button type="button" onclick="triggerUpload('gallery-1')" class="w-full text-xs font-bold text-wine border border-gold/60 bg-cream hover:bg-gold/20 py-1.5 px-3 rounded-full transition">
+              ប្តូររូបភាព
+            </button>
+          </div>
+        </div>
+
+        <!-- Photo 3: IMG_2868.JPG -->
+        <div class="bg-white rounded-2xl overflow-hidden border border-gold/40 card-shadow flex flex-col">
+          <div class="photo-frame relative aspect-[4/5] bg-creamAlt cursor-pointer overflow-hidden" onclick="openLightbox(2)">
+            <img
+              id="gallery-2"
+              data-slot="IMG_2868.JPG"
+              src="IMG_2868.JPG"
+              alt="IMG_2868.JPG - គ្រួសារដ៏មានសុភមង្គល"
+              class="w-full h-full object-cover transition duration-500 hover:scale-105"
+              onerror="this.src='https://placehold.co/600x750/741b2a/f3d794?text=IMG_2868.JPG'"
+            />
+          </div>
+          <div class="p-3.5 text-center bg-[#fffbf2] border-t border-gold/20 flex-1 flex flex-col justify-between gap-2">
+            <div>
+              <p class="text-wine font-bold text-sm">គ្រួសារដ៏មានសុភមង្គល</p>
+              <p class="text-xs text-ink/60">IMG_2868.JPG</p>
+            </div>
+            <button type="button" onclick="triggerUpload('gallery-2')" class="w-full text-xs font-bold text-wine border border-gold/60 bg-cream hover:bg-gold/20 py-1.5 px-3 rounded-full transition">
+              ប្តូររូបភាព
+            </button>
+          </div>
+        </div>
+
+        <!-- Photo 4: IMG_2870.jpg -->
+        <div class="bg-white rounded-2xl overflow-hidden border border-gold/40 card-shadow flex flex-col">
+          <div class="photo-frame relative aspect-[4/5] bg-creamAlt cursor-pointer overflow-hidden" onclick="openLightbox(3)">
+            <img
+              id="gallery-3"
+              data-slot="IMG_2870.jpg"
+              src="IMG_2870.jpg"
+              alt="IMG_2870.jpg - អនុស្សាវរីយ៍គូស្នេហ៍"
+              class="w-full h-full object-cover transition duration-500 hover:scale-105"
+              onerror="this.src='https://placehold.co/600x750/f4ead6/741b2a?text=IMG_2870.jpg'"
+            />
+          </div>
+          <div class="p-3.5 text-center bg-[#fffbf2] border-t border-gold/20 flex-1 flex flex-col justify-between gap-2">
+            <div>
+              <p class="text-wine font-bold text-sm">អនុស្សាវរីយ៍គូស្នេហ៍</p>
+              <p class="text-xs text-ink/60">IMG_2870.jpg</p>
+            </div>
+            <button type="button" onclick="triggerUpload('gallery-3')" class="w-full text-xs font-bold text-wine border border-gold/60 bg-cream hover:bg-gold/20 py-1.5 px-3 rounded-full transition">
+              ប្តូររូបភាព
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <p id="uploadToast" class="text-center text-xs sm:text-sm text-wine font-bold mt-4 min-h-[1.25rem]"></p>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 6. FORMAL KHMER INVITATION SECTION                        -->
+  <!-- ========================================================= -->
+  <section id="invite" class="py-16 px-4 bg-creamAlt scroll-mt-16">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="font-moul text-wine text-xl sm:text-3xl mb-3">សំបុត្រអញ្ជើញ</h2>
+      <div class="text-gold text-lg mb-8">❖ ───── ✦ ───── ❖</div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-8">
+        <div class="bg-white rounded-2xl p-6 border border-gold/40 card-shadow">
+          <h3 class="text-wineLight font-bold text-base sm:text-lg mb-3">មាតាបិតាខាងកូនប្រុស</h3>
+          <p class="text-ink font-bold text-base">លោក ហៀង ណារិទ្ធ</p>
+          <p class="text-ink font-bold text-base mt-1">អ្នកស្រី សែម ចាន់ថុល</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border border-gold/40 card-shadow">
+          <h3 class="text-wineLight font-bold text-base sm:text-lg mb-3">មាតាបិតាខាងកូនស្រី</h3>
+          <p class="text-ink font-bold text-base">លោក ឈួន ឈាង</p>
+          <p class="text-ink font-bold text-base mt-1">អ្នកស្រី គឹម យិនម៉ា ឡា</p>
+        </div>
+      </div>
+
+      <div class="bg-white/90 rounded-3xl p-6 sm:p-10 border border-gold/50 card-shadow leading-loose text-sm sm:text-base text-ink">
+        <p class="font-moul text-wine text-base sm:text-lg mb-3">មានកិត្តិយសសូមគោរពអញ្ជើញ</p>
+        <p class="max-w-2xl mx-auto">
+          សម្តេច ទ្រង់ ឯកឧត្តម អ្នកឧកញ៉ា ឧកញ៉ា លោកជំទាវ លោក លោកស្រី អ្នកនាង កញ្ញា
+          អញ្ជើញចូលរួមជាអធិបតី និងជាភ្ញៀវកិត្តិយស ដើម្បីប្រសិទ្ធពរជ័យ សិរីសួស្តី ជ័យមង្គល
+          ក្នុងពិធីរៀបអាពាហ៍ពិពាហ៍ កូនប្រុស-កូនស្រី របស់យើងខ្ញុំ។
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 7. WEDDING SCHEDULE SECTION                               -->
+  <!-- ========================================================= -->
+  <section id="schedule" class="py-16 px-4 bg-cream scroll-mt-16">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="font-moul text-wine text-xl sm:text-3xl text-center mb-3">កម្មវិធីពិធីមង្គល</h2>
+      <div class="text-gold text-xl text-center mb-8">✦</div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+        <div class="bg-white border-l-4 border-gold rounded-2xl p-6 card-shadow">
+          <div class="text-wine font-bold text-lg mb-2 flex items-center gap-2">
+            <span class="w-8 h-8 rounded-full bg-creamAlt flex items-center justify-center text-sm">☀</span>
+            <span>ពេលព្រឹក</span>
+          </div>
+          <p class="text-sm text-ink/90 leading-relaxed">
+            កម្មវិធីទទួលភ្ញៀវកិត្តិយស ពិធីហែជំនូន និងពិធីប្រពៃណីខ្មែរ។
+          </p>
+        </div>
+
+        <div class="bg-white border-l-4 border-gold rounded-2xl p-6 card-shadow">
+          <div class="text-wine font-bold text-lg mb-2 flex items-center gap-2">
+            <span class="w-8 h-8 rounded-full bg-creamAlt flex items-center justify-center text-sm">❀</span>
+            <span>ពេលថ្ងៃត្រង់</span>
+          </div>
+          <p class="text-sm text-ink/90 leading-relaxed">
+            ពិធីពិសាអាហារថ្ងៃត្រង់ និងជួបជុំក្រុមគ្រួសារញាតិមិត្តជិតឆ្ងាយ។
+          </p>
+        </div>
+
+        <div class="bg-white border-l-4 border-gold rounded-2xl p-6 card-shadow">
+          <div class="text-wine font-bold text-lg mb-2 flex items-center gap-2">
+            <span class="w-8 h-8 rounded-full bg-creamAlt flex items-center justify-center text-sm">☾</span>
+            <span>ពេលល្ងាច</span>
+          </div>
+          <p class="text-sm text-ink/90 leading-relaxed">
+            ពិធីជប់លៀងអាពាហ៍ពិពាហ៍ ស្វាគមន៍ភ្ញៀវកិត្តិយស និងរាំលេងកម្សាន្ត។
+          </p>
+        </div>
+      </div>
+
+      <p class="text-center text-xs text-ink/60 mt-5">* ម៉ោង និងលំដាប់កម្មវិធីលម្អិតអាចកែសម្រួលបន្ថែមបានតាមតម្រូវការ។</p>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 8. LOCATION SECTION                                       -->
+  <!-- ========================================================= -->
+  <section id="location" class="py-16 px-4 bg-creamAlt scroll-mt-16">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="font-moul text-wine text-xl sm:text-3xl mb-3">ទីតាំងប្រារព្ធពិធី</h2>
+      <div class="text-gold text-xl mb-8">❖</div>
+
+      <div class="bg-white rounded-3xl p-6 sm:p-10 border border-gold/40 card-shadow max-w-2xl mx-auto">
+        <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-wine/10 text-wine flex items-center justify-center">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        </div>
+        <p class="text-base sm:text-lg mb-2">
+          <span class="font-bold text-wine">ទីតាំង៖</span> សូមបញ្ចូលឈ្មោះទីតាំង / គេហដ្ឋាន
+        </p>
+        <p class="text-base sm:text-lg mb-4">
+          <span class="font-bold text-wine">ម៉ោងទទួលភ្ញៀវ៖</span> សូមបញ្ចូលម៉ោង (ឧ. ម៉ោង ៥:០០ ល្ងាច)
+        </p>
+        <div class="rounded-2xl border-2 border-dashed border-gold/50 bg-cream p-8 text-sm text-ink/70">
+          ផែនទី Google Maps អាចបញ្ចូលនៅទីនេះបាននៅពេលមានអាសយដ្ឋានពិតប្រាកដ។
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 9. RSVP FORM                                              -->
+  <!-- ========================================================= -->
+  <section id="rsvp" class="py-16 px-4 bg-cream scroll-mt-16">
+    <div class="max-w-xl mx-auto">
+      <h2 class="font-moul text-wine text-xl sm:text-3xl text-center mb-3">បញ្ជាក់ការចូលរួម</h2>
+      <div class="text-gold text-xl text-center mb-8">✦</div>
+
+      <form id="rsvpForm" class="bg-white rounded-3xl p-6 sm:p-8 border border-gold/50 card-shadow space-y-4">
+        <div>
+          <label for="guest" class="block text-sm font-bold text-wine mb-1.5">ឈ្មោះភ្ញៀវ</label>
+          <input
+            id="guest"
+            type="text"
+            required
+            placeholder="សូមបញ្ចូលឈ្មោះរបស់អ្នក"
+            class="w-full px-4 py-3 rounded-xl border border-gold/40 bg-cream/40 focus:outline-none focus:ring-2 focus:ring-gold text-sm"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="guests" class="block text-sm font-bold text-wine mb-1.5">ចំនួនអ្នកចូលរួម</label>
+            <select id="guests" class="w-full px-4 py-3 rounded-xl border border-gold/40 bg-cream/40 focus:outline-none focus:ring-2 focus:ring-gold text-sm">
+              <option value="1">1 នាក់</option>
+              <option value="2">2 នាក់</option>
+              <option value="3">3 នាក់</option>
+              <option value="4">4 នាក់</option>
+              <option value="5+">5+ នាក់</option>
+            </select>
+          </div>
+          <div>
+            <label for="attend" class="block text-sm font-bold text-wine mb-1.5">ការចូលរួម</label>
+            <select id="attend" class="w-full px-4 py-3 rounded-xl border border-gold/40 bg-cream/40 focus:outline-none focus:ring-2 focus:ring-gold text-sm">
+              <option value="ចូលរួម">ចូលរួម</option>
+              <option value="មិនអាចចូលរួមបាន">មិនអាចចូលរួមបាន</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="message" class="block text-sm font-bold text-wine mb-1.5">សារជូនពរ (មិនបាច់ក៏បាន)</label>
+          <textarea
+            id="message"
+            rows="3"
+            placeholder="សរសេរសារជូនពរដល់គូស្វាមីភរិយាថ្មី..."
+            class="w-full px-4 py-3 rounded-xl border border-gold/40 bg-cream/40 focus:outline-none focus:ring-2 focus:ring-gold text-sm"
+          ></textarea>
+        </div>
+
+        <button type="submit" class="w-full bg-gradient-to-r from-wine to-wineLight text-cream font-bold py-3.5 rounded-full shadow-md hover:opacity-95 transition">
+          ផ្ញើការបញ្ជាក់
+        </button>
+
+        <div id="formStatus" class="hidden rounded-2xl bg-creamAlt border border-gold/50 p-4 text-sm text-wine leading-relaxed"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 10. FOOTER WITH LIVE PHNOM PENH CLOCK                     -->
+  <!-- ========================================================= -->
+  <footer class="bg-wineDark text-cream py-10 px-4 text-center border-t-2 border-gold/50">
+    <p class="text-goldLight font-bold text-sm sm:text-base mb-1">សូមអរគុណ និងសូមគោរពអញ្ជើញ</p>
+    <p class="font-moul text-lg sm:text-xl text-cream mb-3">
+      រិទ្ធ មុនីឧត្តម <span class="text-gold mx-1">♥</span> ឈួន ស្រីនិច្ច
+    </p>
+    <p id="liveClock" class="text-xs sm:text-sm text-goldLight/85"></p>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- LIGHTBOX MODAL                                            -->
+  <!-- ========================================================= -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm items-center justify-center p-4" onclick="closeLightbox(event)">
+    <button type="button" onclick="closeLightbox()" aria-label="Close" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/15 text-white hover:bg-white/25 flex items-center justify-center text-2xl">
+      &times;
+    </button>
+    <button type="button" onclick="navigateLightbox(-1, event)" aria-label="Previous" class="absolute left-3 sm:left-6 w-11 h-11 rounded-full bg-white/15 text-white hover:bg-white/25 flex items-center justify-center text-2xl">
+      &#8249;
+    </button>
+    <div class="max-w-4xl max-h-[85vh] flex flex-col items-center" onclick="event.stopPropagation()">
+      <img id="lightboxImg" src="" alt="" class="max-h-[75vh] w-auto max-w-full rounded-2xl border-2 border-gold/70 shadow-2xl object-contain" />
+      <p id="lightboxCaption" class="text-goldLight text-sm sm:text-base font-bold mt-3 text-center"></p>
+    </div>
+    <button type="button" onclick="navigateLightbox(1, event)" aria-label="Next" class="absolute right-3 sm:right-6 w-11 h-11 rounded-full bg-white/15 text-white hover:bg-white/25 flex items-center justify-center text-2xl">
+      &#8250;
+    </button>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT                                                -->
+  <!-- ========================================================= -->
+  <script>
+    // 1. Live Countdown & Phnom Penh Clock (March 14, 2027 08:00 AM UTC+7)
+    const weddingDate = new Date('2027-03-14T08:00:00+07:00');
+    const pad = (n) => String(n).padStart(2, '0');
+
+    function updateClock() {
+      const now = new Date();
+      try {
+        document.getElementById('liveClock').textContent =
+          'ម៉ោងបច្ចុប្បន្ន (ភ្នំពេញ)៖ ' +
+          new Intl.DateTimeFormat('km-KH', {
+            timeZone: 'Asia/Phnom_Penh',
+            dateStyle: 'full',
+            timeStyle: 'medium',
+          }).format(now);
+      } catch (e) {
+        document.getElementById('liveClock').textContent = now.toLocaleString();
+      }
+
+      const diff = weddingDate.getTime() - now.getTime();
+      if (diff <= 0) {
+        ['days', 'hours', 'minutes', 'seconds'].forEach((id) => {
+          document.getElementById(id).textContent = '00';
+        });
+        document.getElementById('countMessage').textContent =
+          'សូមអបអរសាទរ! ថ្ងៃមង្គលបានមកដល់ហើយ។';
+        return;
+      }
+
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const minutes = Math.floor((diff % 3600000) / 60000);
+      const seconds = Math.floor((diff % 60000) / 1000);
+
+      document.getElementById('days').textContent = days;
+      document.getElementById('hours').textContent = pad(hours);
+      document.getElementById('minutes').textContent = pad(minutes);
+      document.getElementById('seconds').textContent = pad(seconds);
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // 2. RSVP Form Handler
+    document.getElementById('rsvpForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('guest').value.trim();
+      const count = document.getElementById('guests').value;
+      const attend = document.getElementById('attend').value;
+      const msg = document.getElementById('message').value.trim();
+
+      const status = document.getElementById('formStatus');
+      status.classList.remove('hidden');
+      status.innerHTML =
+        `<strong>សូមអរគុណ ${name}!</strong><br>` +
+        `ការឆ្លើយតប៖ <b>${attend}</b> | ចំនួន៖ <b>${count} នាក់</b>` +
+        (msg ? `<br>សារជូនពរ៖ "${msg}"` : '');
+    });
+
+    // 3. Interactive Photo Uploader (maps filenames automatically)
+    const galleryMeta = [
+      { id: 'gallery-0', slot: 'DSC_6154.jpg', caption: 'សិរីសួស្តី ជ័យមង្គល (DSC_6154.jpg)' },
+      { id: 'gallery-1', slot: 'DSC_6193.jpg', caption: 'ថ្ងៃពិសេសនៃជីវិតគូ (DSC_6193.jpg)' },
+      { id: 'gallery-2', slot: 'IMG_2868.JPG', caption: 'គ្រួសារដ៏មានសុភមង្គល (IMG_2868.JPG)' },
+      { id: 'gallery-3', slot: 'IMG_2870.jpg', caption: 'អនុស្សាវរីយ៍គូស្នេហ៍ (IMG_2870.jpg)' },
+    ];
+
+    let activeUploadTargetId = null;
+    const singleUploadInput = document.getElementById('singleUpload');
+    const bulkUploadInput = document.getElementById('bulkUpload');
+    const uploadToast = document.getElementById('uploadToast');
+
+    function showToast(text) {
+      uploadToast.textContent = text;
+      setTimeout(() => {
+        if (uploadToast.textContent === text) uploadToast.textContent = '';
+      }, 4000);
+    }
+
+    function applyImageBySlot(slotName, dataUrl) {
+      document.querySelectorAll(`img[data-slot="${slotName}"]`).forEach((img) => {
+        img.src = dataUrl;
+      });
+    }
+
+    window.triggerUpload = function (targetId) {
+      activeUploadTargetId = targetId;
+      singleUploadInput.value = '';
+      singleUploadInput.click();
+    };
+
+    singleUploadInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file || !activeUploadTargetId) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const el = document.getElementById(activeUploadTargetId) || document.getElementById('img-' + activeUploadTargetId);
+        if (el) {
+          el.src = reader.result;
+          showToast(`បានបញ្ចូលរូបភាព "${file.name}" ដោយជោគជ័យ!`);
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    bulkUploadInput.addEventListener('change', (e) => {
+      const files = Array.from(e.target.files);
+      if (!files.length) return;
+
+      const slots = ['DSC_6154.jpg', 'DSC_6193.jpg', 'IMG_2868.JPG', 'IMG_2870.jpg'];
+      let loadedCount = 0;
+
+      files.forEach((file, idx) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const matchedSlot = slots.find((s) => s.toLowerCase() === file.name.toLowerCase()) || slots[idx % slots.length];
+          applyImageBySlot(matchedSlot, reader.result);
+          loadedCount++;
+          if (loadedCount === files.length) {
+            showToast(`បានបញ្ចូលរូបភាពចំនួន ${loadedCount} ផ្ទាំងដោយជោគជ័យ!`);
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+
+    // 4. Lightbox Modal
+    let currentLightboxIndex = 0;
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+
+    window.openLightbox = function (index) {
+      currentLightboxIndex = index;
+      const item = galleryMeta[index];
+      const imgEl = document.getElementById(item.id);
+      lightboxImg.src = imgEl.src;
+      lightboxImg.alt = item.caption;
+      lightboxCaption.textContent = item.caption;
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.closeLightbox = function (event) {
+      if (event && event.target !== lightbox) return;
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+      document.body.style.overflow = '';
+    };
+
+    window.navigateLightbox = function (step, event) {
+      if (event) event.stopPropagation();
+      currentLightboxIndex = (currentLightboxIndex + step + galleryMeta.length) % galleryMeta.length;
+      window.openLightbox(currentLightboxIndex);
+    };
+
+    document.addEventListener('keydown', (e) => {
+      if (lightbox.classList.contains('hidden')) return;
+      if (e.key === 'Escape') window.closeLightbox();
+      if (e.key === 'ArrowLeft') window.navigateLightbox(-1);
+      if (e.key === 'ArrowRight') window.navigateLightbox(1);
+    });
+  </script>
+</body>
+</html>
